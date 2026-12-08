@@ -85,6 +85,7 @@ button{font:inherit;cursor:pointer}
     <p class="invite">ĐẾN DỰ HÔN LỄ CÙNG GIA ĐÌNH CHÚNG TÔI</p>
     <p class="poem" id="poem"></p>
     <div class="bigdate"><span id="bdL"></span><b id="bdD"></b><span id="bdR"></span></div>
+    <p class="sample">Tên, ngày giờ, địa điểm và ảnh đang là nội dung mẫu.</p>
   </div>
 </section>
 
@@ -237,7 +238,7 @@ button{font:inherit;cursor:pointer}
 
 <!-- ===== NÚT NỔI ===== -->
 <style>
-.fab{position:fixed;right:max(12px,calc(50% - 240px + 12px));bottom:18px;z-index:30;display:grid;gap:10px}
+.fab{position:fixed;right:max(12px,calc(50% - 240px + 12px));bottom:84px;z-index:30;display:grid;gap:10px}
 .fab button{width:44px;height:44px;opacity:.92;border-radius:50%;border:0;background:var(--wineD);color:#fff;box-shadow:0 6px 16px #0004;display:grid;place-items:center}
 .fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #music.on svg{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
@@ -249,7 +250,7 @@ button{font:inherit;cursor:pointer}
 @keyframes eq{0%,100%{height:4px}50%{height:16px}}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:70;background:var(--wineD);color:#fff;padding:8px 18px;border-radius:999px;font-size:14px;box-shadow:0 6px 18px #0004;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fade .3s}
 /* lời chúc bay */
-.floatW{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,100%);bottom:max(4px,env(safe-area-inset-bottom));height:34vh;pointer-events:none;z-index:25}
+.floatW{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,100%);bottom:72px;height:34vh;pointer-events:none;z-index:25}
 .fw{position:absolute;bottom:0;max-width:70%;background:transparent;color:var(--ink);padding:6px 8px;font-size:15px;font-weight:400;line-height:1.45;text-shadow:0 0 3px var(--card),0 0 6px var(--card),0 0 10px var(--card),0 0 14px var(--card);animation:rise 6s linear forwards;overflow-wrap:anywhere;pointer-events:auto;touch-action:pan-y;user-select:none;cursor:grab}
 .fw b{color:var(--wine);font-weight:600}.fw.mine b{color:var(--gold)}.fw.gone{transition:translate .35s ease-in,opacity .35s;opacity:0!important}
 @keyframes rise{0%{opacity:0;transform:translateY(10px) scale(.9)}8%{opacity:1;transform:translateY(-10px) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-26vh)}}
@@ -261,8 +262,22 @@ button{font:inherit;cursor:pointer}
   <button id="floatBtn" aria-label="Bật/tắt lời chúc bay" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></button>
   <button data-open="mRsvp" aria-label="Xác nhận tham dự"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button>
   <button data-open="mGift" aria-label="Mừng cưới"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9C10 4 6 5 7.5 7.5 8.5 9 12 9 12 9zM12 9c2-5 6-4 4.5-1.5C15.5 9 12 9 12 9z"/></svg></button>
-  <button data-open="mBook" aria-label="Lưu bút"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
 </div>
+
+<!-- ===== THANH LƯU BÚT KIỂU CHAT ===== -->
+<style>
+.chat{position:fixed;bottom:0;left:50%;transform:translate(-50%,110%);width:min(480px,100%);z-index:32;display:flex;gap:8px;align-items:center;padding:10px 12px;background:light-dark(#fffaf8e6,#2a141be6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .5s ease}
+.chat.show{transform:translate(-50%,0)}
+.chat button{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center}
+.chat svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chatIn{flex:1;min-width:0;height:44px;border-radius:999px;border:1px solid var(--line);background:light-dark(#fff,#1d0d12);color:var(--ink);font:16px "Be Vietnam Pro";padding:0 16px}
+.chatIn::placeholder{color:var(--soft)}
+.chatSend{background:var(--wineD);color:#fff}.chatSend:disabled{opacity:.45}
+</style>
+<form class="chat" id="chat" autocomplete="off">
+  <input class="chatIn" id="chatIn" maxlength="500" placeholder="Gửi lời chúc tới cô dâu chú rể..." aria-label="Lời chúc">
+  <button type="submit" class="chatSend" id="chatSend" aria-label="Gửi lời chúc" disabled><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
+</form>
 
 <!-- ===== HỘP THOẠI ===== -->
 <style>
@@ -472,7 +487,7 @@ if (guest) { $('#guestName').textContent = guest; $('#envGuest').textContent = '
 
 /* Ngày lớn */
 const evs = CONFIG.events.map(e => ({ ...e, d: new Date(e.date) }));
-const d0 = evs[1].d;
+const d0 = evs[0].d;
 $('#bdL').textContent = WD[d0.getDay()]; $('#bdD').textContent = pad(d0.getDate());
 $('#bdR').textContent = `Tháng ${pad(d0.getMonth()+1)}\n${d0.getFullYear()}`;
 $('#cdLbl').textContent = 'Wedding ' + evs.map(e => pad(e.d.getDate())).join(' & ') + '.' + pad(d0.getMonth()+1) + '.' + d0.getFullYear();
@@ -564,7 +579,7 @@ function vietqr(b){
 }
 $('#banks').innerHTML = CONFIG.banks.map((b, i) => `<div class="bank"><small>${esc(b.who)}</small><div class="qr" id="qr${i}">QR</div>
   <b>${esc(b.bank)}</b><div class="acc">${esc(b.acc)}</div><div style="font-size:14px">${esc(b.name)}</div>
-  <button class="btn mini" data-copy="${esc(b.acc)}">Sao chép</button></div>`).join('') + '<p class="sample">Số tài khoản đang là số mẫu, chưa chuyển khoản được.</p>';
+  <button class="btn mini" data-copy="${esc(b.acc)}">Sao chép</button></div>`).join('') + '<p class="sample"> </p>';
 CONFIG.banks.forEach((b, i) => { try { const q = qrcode(0, 'M'); q.addData(vietqr(b)); q.make(); document.getElementById('qr' + i).innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch {} });
 $('#banks').addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
@@ -584,7 +599,7 @@ const pool = () => wishes.length ? wishes : (CONFIG.sheetUrl ? [] : CONFIG.demoW
 function renderWishes(){
   const list = pool(), demo = !wishes.length && list.length;
   $('#wishes').innerHTML = list.length ? list.slice().reverse().map(w => `<div class="wish"><b>${esc(w.name)}</b><p>${esc(w.message)}</p></div>`).join('')
-    + (demo ? '<p class="sample"></p>' : '')
+    + (demo ? '<p class="sample">Đây là lời chúc mẫu để xem thử.</p>' : '')
     : '<p class="empty">Hãy là người đầu tiên gửi lời chúc!</p>';
 }
 function addWish(name, message){ wishes.push({ name, message }); store.set('tc_wishes', wishes.slice(-100)); renderWishes(); spawn({ name, message }, true); }
@@ -620,7 +635,7 @@ function flOff(dx){
   toast('Đã tắt lời chúc bay · bật lại bằng nút 💬');
 }
 let sw = null;
-document.addEventListener('touchstart', e => { sw = e.target.closest('.modal,.gal') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+document.addEventListener('touchstart', e => { sw = e.target.closest('.modal,.gal,.chat') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
 document.addEventListener('touchend', e => {
   if (!sw || !opened || !fl.children.length) return;
   const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y; sw = null;
@@ -631,13 +646,23 @@ $('#floatBtn').onclick = () => { flOn = !flOn; store.set('tc_float', flOn); flUi
 flUi();
 renderWishes();
 if (CONFIG.sheetUrl) fetch(CONFIG.sheetUrl + '?type=wishes').then(r => r.json()).then(list => { if (Array.isArray(list)) { wishes = list.map(w => ({ name: String(w.name||''), message: String(w.message||'') })); renderWishes(); } }).catch(() => {});
-$('#bName').value = guest;
+/* Tên người gửi: lấy từ link mời, hoặc lần đầu gửi sẽ hỏi rồi nhớ lại */
+let myName = store.get('tc_name', '') || guest.replace(new RegExp('^(' + CONFIG.titles.join('|') + ')\\s+', 'i'), '') || '';
+$('#bName').value = myName;
+function postWish(n, m){ myName = n; store.set('tc_name', n); send('wish', { name: n, message: m }); addWish(n, m); }
+$('#chatIn').addEventListener('input', () => $('#chatSend').disabled = !$('#chatIn').value.trim());
+$('#chat').addEventListener('submit', e => {
+  e.preventDefault(); const m = $('#chatIn').value.trim(); if (!m) return;
+  if (!myName) { $('#bMsg').value = m; $('#bCnt').textContent = m.length; $('#bErr').textContent = 'Cho cô dâu chú rể biết tên bạn nhé!'; open('mBook'); $('#bName').focus(); return; }
+  postWish(myName, m); $('#chatIn').value = ''; $('#chatSend').disabled = true; $('#chatIn').blur();
+  if (!flOn) toast('Đã gửi lời chúc 💕');
+});
 $('#bMsg').addEventListener('input', () => $('#bCnt').textContent = $('#bMsg').value.length);
 $('#bSend').onclick = () => {
   const n = $('#bName').value.trim(), m = $('#bMsg').value.trim();
   $('#bErr').textContent = !n ? 'Vui lòng nhập tên.' : !m ? 'Vui lòng viết lời chúc.' : ''; if (!n || !m) return;
-  send('wish', { name: n, message: m }); addWish(n, m); $('#bMsg').value = ''; $('#bCnt').textContent = 0; close($('#mBook'));
-  document.getElementById('wishes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  postWish(n, m); $('#bMsg').value = ''; $('#bCnt').textContent = 0; $('#chatIn').value = ''; $('#chatSend').disabled = true; close($('#mBook'));
+  if (!flOn) toast('Đã gửi lời chúc 💕');
 };
 
 /* Hộp thoại vui khi khách định thoát */
@@ -663,6 +688,14 @@ function showLeave(force){
 document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) showLeave(false); });
 try { if (window.top === window) { history.pushState({ tc: 1 }, ''); addEventListener('popstate', () => { if (showLeave(false)) history.pushState({ tc: 1 }, ''); else history.back(); }); } } catch {}
 $('#closeCard').onclick = () => showLeave(true);
+/* Đóng tab / tắt trình duyệt khi chưa xác nhận: trình duyệt hiện hộp hỏi "Rời khỏi trang?" */
+addEventListener('beforeunload', e => { if (opened && !rsvped) { e.preventDefault(); e.returnValue = ''; return ''; } });
+/* Điện thoại: khách thoát ra màn hình chính / app khác rồi quay lại → nhắc bằng hộp thoại vui */
+let awayAt = 0, backShown = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { awayAt = Date.now(); return; }
+  if (awayAt && Date.now() - awayAt > 3000 && !rsvped && !backShown && showLeave(true)) backShown = true;
+});
 $('#lvAns').addEventListener('click', e => {
   const b = e.target.closest('[data-ans]'); if (!b) return; const a = b.dataset.ans;
   leaveMode(a); clearTimeout(lvTimer);
@@ -743,7 +776,7 @@ function toast(msg){
 }
 
 /* Mở thiệp */
-$('#seal').onclick = () => { $('#env').classList.add('open'); opened = true; if (store.get('tc_music', true)) start(); setTimeout(() => { const p = pool(); if (p.length) spawn(p[flI++ % p.length]); }, 1500); };
+$('#seal').onclick = () => { $('#env').classList.add('open'); opened = true; setTimeout(() => $('#chat').classList.add('show'), 900); if (store.get('tc_music', true)) start(); setTimeout(() => { const p = pool(); if (p.length) spawn(p[flI++ % p.length]); }, 1500); };
 
 /* Hiện dần khi cuộn */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
